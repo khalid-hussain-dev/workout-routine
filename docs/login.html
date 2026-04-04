@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Workout Routine Login</title>
+  <link rel="icon" type="image/png" href="assets/branding/kh_logo.png?v=1772967015" />
+  <link rel="stylesheet" href="assets/styles/workout.css?v=1775299160" />
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-brand">
+        <img src="assets/branding/kh_logo.png?v=1772967015" alt="Khalid Hussain" class="login-logo" />
+        <div>
+          <p class="eyebrow">Protected Access</p>
+          <h1>My Workout Routine</h1>
+          <p class="login-copy">Sign in to open the workout guide and tracker. The tester account is view-only and cannot add, edit, submit, export, or clear data.</p>
+        </div>
+      </div>
+
+      <form class="login-form" id="login-form">
+        <label class="tracker-field">
+          <span>Username</span>
+          <input type="text" class="tracker-input" id="login-username" autocomplete="username" required />
+        </label>
+        <label class="tracker-field">
+          <span>Password</span>
+          <input type="password" class="tracker-input" id="login-password" autocomplete="current-password" required />
+        </label>
+        <p class="login-error" id="login-error" hidden></p>
+        <button type="submit" class="tracker-primary-button login-submit">Login</button>
+      </form>
+
+      <div class="login-note-box">
+        <h2>Access Levels</h2>
+        <ul class="bullet-list">
+          <li>Khalid Hussain: full access to view, log, submit, clear, and export.</li>
+          <li>Tester: view-only access across the guide and tracker.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/scripts/auth.js?v=1775214213"></script>
+  <script src="assets/scripts/login.js?v=1775214220"></script>
+</body>
+</html>

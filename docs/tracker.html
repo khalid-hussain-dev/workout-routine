@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Workout Routine Tracker</title>
+  <link rel="icon" type="image/png" href="assets/branding/kh_logo.png?v=1772967015" />
+  <link rel="stylesheet" href="assets/styles/workout.css?v=1775299160" />
+  <script src="assets/scripts/auth.js?v=1775214213"></script>
+  <script>window.WorkoutAuth.requireAuth();</script>
+</head>
+<body class="tracker-page">
+  <header class="site-nav" data-mobile-nav>
+    <div class="nav-brand">
+      <img src="assets/branding/kh_logo.png?v=1772967015" alt="Khalid Hussain" class="nav-logo" />
+      <div>
+        <p class="nav-name">Khalid Hussain</p>
+        <p class="nav-label">Workout Tracker</p>
+      </div>
+    </div>
+    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav-menu" aria-label="Open navigation menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+    <div class="nav-cluster" id="site-nav-menu" data-nav-cluster aria-hidden="true">
+      <nav class="nav-links">
+        <a href="index.html">Reference Guide</a>
+        <a href="#tracker-day">Day</a>
+        <a href="#tracker-workouts">Workouts</a>
+        <a href="#tracker-comparison">Comparison</a>
+        <a href="#tracker-visualization">Visualization</a>
+      </nav>
+      <div class="auth-tools">
+        <div class="auth-chip-group">
+          <span class="auth-chip" data-auth-name></span>
+          <span class="auth-chip subtle" data-auth-role></span>
+        </div>
+        <button type="button" class="auth-logout" data-auth-logout>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <header class="hero tracker-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Interactive Logging</p>
+        <h1>Workout Tracker</h1>
+        <p class="hero-subtitle">Log what you actually did, compare it against your planned routine, and get an instant underdid / matched / overdid report.</p>
+        <p class="hero-overview">A separate page is the better fit here because the tracker has state, inputs, and report views that work best without competing with the main reference guide.</p>
+        <nav class="page-nav">
+          <a href="index.html">Open Main Guide</a>
+          <a href="#tracker-day">Choose Day</a>
+          <a href="#tracker-comparison">See Report</a>
+        </nav>
+      </div>
+      <aside class="hero-panel">
+        <h2>How It Works</h2>
+        <ul>
+          <li>Select a planned workout day.</li>
+          <li>Enter what you actually performed for each exercise.</li>
+          <li>Complete every workout field for the selected day.</li>
+          <li>Click Submit to save a dated report, then review the comparison, graphs, and PDF export.</li>
+        </ul>
+        <p class="hero-signature">Prepared for Khalid Hussain</p>
+      </aside>
+    </header>
+
+    <section id="tracker-mode-banner" class="content-section tracker-mode-banner" hidden></section>
+
+    <section class="content-section tracker-layout">
+      <section class="tracker-section panel-card" id="tracker-day">
+        <div class="section-heading">
+          <p class="eyebrow">Section One</p>
+          <h2>Day</h2>
+        </div>
+        <div class="tracker-picker-row">
+          <label class="tracker-field">
+            <span>Select workout day</span>
+            <select id="tracker-day-select" class="tracker-select">
+              <option value="">Choose a day</option>
+              <option value="monday-arms-heavy">Monday</option><option value="tuesday-chest-triceps">Tuesday</option><option value="wednesday-back-biceps-abs">Wednesday</option><option value="thursday-arms-pump">Thursday</option><option value="friday-shoulders-chest-abs">Friday</option><option value="saturday-legs">Saturday</option><option value="sunday-recovery">Sunday</option>
+            </select>
+          </label>
+          <button type="button" class="tracker-reset-button" id="tracker-reset-day" disabled>Clear day data</button>
+        </div>
+        <div id="tracker-day-summary" class="tracker-empty">
+          <h3>No day selected yet</h3>
+          <p>Pick a day from the dropdown to load its planned exercises and input fields.</p>
+        </div>
+        <div id="tracker-day-history" class="tracker-empty">
+          <h3>No saved entries yet</h3>
+          <p>Submitted workout reports will be listed here with their dates.</p>
+        </div>
+      </section>
+
+      <section class="tracker-section panel-card" id="tracker-workouts">
+        <div class="section-heading">
+          <p class="eyebrow">Section Two</p>
+          <h2>Workouts</h2>
+        </div>
+        <div id="tracker-workouts-content" class="tracker-empty">
+          <h3>Workout inputs are empty</h3>
+          <p>The exercise form will appear here after you choose a day.</p>
+        </div>
+        <div id="tracker-submit-panel" class="tracker-empty">
+          <h3>Submit is locked</h3>
+          <p>Complete the selected day's workout fields to unlock submit and PDF export.</p>
+        </div>
+      </section>
+
+      <section class="tracker-section panel-card" id="tracker-comparison">
+        <div class="section-heading">
+          <p class="eyebrow">Section Three</p>
+          <h2>Comparison</h2>
+        </div>
+        <div id="tracker-comparison-content" class="tracker-empty">
+          <h3>No comparison yet</h3>
+          <p>Enter your workout data to see which exercises were underdone, matched, or overdone.</p>
+        </div>
+      </section>
+
+      <section class="tracker-section panel-card" id="tracker-visualization">
+        <div class="section-heading">
+          <p class="eyebrow">Section Four</p>
+          <h2>Visualization</h2>
+        </div>
+        <div id="tracker-visualization-content" class="tracker-empty">
+          <h3>No graphs yet</h3>
+          <p>Once data is logged, visual workload bars and status distribution charts will appear here.</p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="site-footer">
+      <p>Khalid Hussain</p>
+      <p>Workout tracker page for comparing actual training against the predefined routine.</p>
+    </footer>
+  </main>
+
+  <script id="tracker-data" type="application/json">{"owner": "Khalid Hussain", "title": "My Workout Routine", "days": [{"day": "Monday", "slug": "monday-arms-heavy", "focus": "Arms (Heavy)", "headline": "Start the week with the heaviest direct arm work and keep every rep controlled.", "notes": ["Optional light abs are fine if recovery is good, but keep them easy.", "Use loads that make the last few reps hard without forcing body swing."], "accent": "#B45558", "blocks": [{"name": "Biceps", "items": [{"slug": "cable-curl", "name": "Cable Curl", "group": "Arms", "block": "Biceps", "equipment": "Cable machine", "description": "Stand tall at a cable station and curl the handle upward without letting your elbows drift forward.", "prescription": "4 sets x 8-12 reps", "load": "~10-20 kg", "plan": {"mode": "sets_reps", "raw": "4 sets x 8-12 reps", "planned_sets": 4, "planned_reps_min": 8, "planned_reps_max": 12, "reps_defined": true}}, {"slug": "dumbbell-curl", "name": "Dumbbell Curl", "group": "Arms", "block": "Biceps", "equipment": "Pair of dumbbells", "description": "Hold the dumbbells at your sides, turn the palms forward, and curl with a steady tempo.", "prescription": "3 sets", "load": "5-7.5 kg each", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "preacher-curl-machine", "name": "Preacher Curl Machine", "group": "Arms", "block": "Biceps", "equipment": "Preacher curl machine", "description": "Brace your upper arms on the pad and curl through a full range without lifting the elbows off the support.", "prescription": "3 sets", "load": "Light to moderate", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}, {"name": "Triceps", "items": [{"slug": "rope-pushdown", "name": "Rope Pushdown", "group": "Arms", "block": "Triceps", "equipment": "Cable machine with rope attachment", "description": "Press the rope straight down and finish by separating the ends slightly at the bottom.", "prescription": "4 sets", "load": "15-25 kg", "plan": {"mode": "sets_reps", "raw": "4 sets", "planned_sets": 4, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "overhead-cable-extension", "name": "Overhead Cable Extension", "group": "Arms", "block": "Triceps", "equipment": "Cable machine", "description": "Extend the handle overhead while keeping your upper arms high and your ribcage steady.", "prescription": "3 sets", "load": "10-20 kg", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "dip-machine", "name": "Dip Machine", "group": "Arms", "block": "Triceps", "equipment": "Assisted dip machine", "description": "Lower yourself under control on the assisted dip machine and press back up using the triceps and lower chest.", "prescription": "3 sets", "load": "Assisted as needed", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}, {"name": "Forearms", "items": [{"slug": "wrist-curls", "name": "Wrist Curls", "group": "Arms", "block": "Forearms", "equipment": "Dumbbells or barbell", "description": "Support your forearms and curl the wrists upward to train grip and forearm flexors.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}]}, {"day": "Tuesday", "slug": "tuesday-chest-triceps", "focus": "Chest + Triceps", "headline": "Chest takes priority and the triceps finish the pressing work cleanly.", "notes": ["Keep chest presses smooth and stable rather than explosive.", "Let triceps work support the chest session instead of turning it into a second arm day."], "accent": "#4E76C8", "blocks": [{"name": "Chest", "items": [{"slug": "chest-press-machine", "name": "Chest Press Machine", "group": "Chest", "block": "Chest", "equipment": "Chest press machine", "description": "Press the machine handles away from your chest while keeping the ribcage lifted and the shoulders set back.", "prescription": "4 sets", "load": "20-40 kg", "plan": {"mode": "sets_reps", "raw": "4 sets", "planned_sets": 4, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "incline-dumbbell-press", "name": "Incline Dumbbell Press", "group": "Chest", "block": "Chest", "equipment": "Incline bench with dumbbells", "description": "Press the dumbbells up from a 30 to 45 degree bench angle to bias the upper chest.", "prescription": "3 sets", "load": "5-10 kg", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "pec-deck", "name": "Pec Deck", "group": "Chest", "block": "Chest", "equipment": "Pec deck machine", "description": "Bring the handles or pads together in front of the chest while maintaining a slight bend in the elbows.", "prescription": "3 sets", "load": "20-35 kg", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}, {"name": "Triceps", "items": [{"slug": "straight-bar-pushdown", "name": "Straight Bar Pushdown", "group": "Arms", "block": "Triceps", "equipment": "Cable machine with straight bar", "description": "Drive the straight bar down until the elbows are fully extended, then return with control.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "skull-crushers", "name": "Skull Crushers", "group": "Arms", "block": "Triceps", "equipment": "EZ bar or dumbbells on a bench", "description": "Lower the weight toward the forehead or just behind it, then extend the elbows to finish the rep.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}]}, {"day": "Wednesday", "slug": "wednesday-back-biceps-abs", "focus": "Back + Biceps + Abs", "headline": "A pull-focused day that adds direct biceps work and a focused core finish.", "notes": ["Keep the torso tall on rows and pulldowns so the back muscles do the pulling.", "Treat the abs work as controlled flexion, not rushed conditioning."], "accent": "#3E9B69", "blocks": [{"name": "Back", "items": [{"slug": "lat-pulldown", "name": "Lat Pulldown", "group": "Back", "block": "Back", "equipment": "Lat pulldown station", "description": "Pull the bar from overhead down toward the upper chest while keeping the torso tall and the elbows tracking down.", "prescription": "4 sets", "load": "25-45 kg", "plan": {"mode": "sets_reps", "raw": "4 sets", "planned_sets": 4, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "seated-row", "name": "Seated Row", "group": "Back", "block": "Back", "equipment": "Cable row station", "description": "Row the handle toward the lower ribs while keeping your chest proud and your shoulders away from your ears.", "prescription": "3 sets", "load": "25-40 kg", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "straight-arm-pulldown", "name": "Straight Arm Pulldown", "group": "Back", "block": "Back", "equipment": "Cable machine with straight bar or rope", "description": "Keep the arms almost straight and drive the handle down toward the thighs by squeezing the lats.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}, {"name": "Biceps", "items": [{"slug": "barbell-curl", "name": "Barbell Curl", "group": "Arms", "block": "Biceps", "equipment": "Barbell or EZ bar", "description": "Curl the bar from thigh level to shoulder height while keeping the torso quiet and the elbows close.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "hammer-curl", "name": "Hammer Curl", "group": "Arms", "block": "Biceps", "equipment": "Pair of dumbbells", "description": "Curl with a neutral grip so the thumbs stay pointed upward through the full movement.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}, {"name": "Abs", "items": [{"slug": "cable-crunch", "name": "Cable Crunch", "group": "Core", "block": "Abs", "equipment": "Cable machine with rope", "description": "Crunch down by flexing the spine and pulling the ribcage toward the pelvis rather than yanking with the arms.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "knee-raises-machine", "name": "Knee Raises Machine", "group": "Core", "block": "Abs", "equipment": "Captain's chair or knee raise station", "description": "Brace against the pads and lift the knees by curling the pelvis upward instead of just swinging the legs.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}]}, {"day": "Thursday", "slug": "thursday-arms-pump", "focus": "Arms (Pump)", "headline": "Use lighter loads, higher reps, and cleaner isolation to chase quality arm volume.", "notes": ["Stay in the 12-15 rep range and prioritize tension over load.", "Optional light abs are okay only if your elbows and shoulders feel fresh."], "accent": "#D2A12C", "blocks": [{"name": "Biceps", "items": [{"slug": "cable-curl", "name": "Cable Curl", "group": "Arms", "block": "Biceps", "equipment": "Cable machine", "description": "Stand tall at a cable station and curl the handle upward without letting your elbows drift forward.", "prescription": "4 sets x 12-15 reps", "load": "Light weight", "plan": {"mode": "sets_reps", "raw": "4 sets x 12-15 reps", "planned_sets": 4, "planned_reps_min": 12, "planned_reps_max": 15, "reps_defined": true}}, {"slug": "concentration-curl", "name": "Concentration Curl", "group": "Arms", "block": "Biceps", "equipment": "Single dumbbell", "description": "Sit down, brace your elbow against the inner thigh, and curl the dumbbell without twisting your torso.", "prescription": "3 sets x 12-15 reps", "load": "Light weight", "plan": {"mode": "sets_reps", "raw": "3 sets x 12-15 reps", "planned_sets": 3, "planned_reps_min": 12, "planned_reps_max": 15, "reps_defined": true}}]}, {"name": "Triceps", "items": [{"slug": "rope-pushdown", "name": "Rope Pushdown", "group": "Arms", "block": "Triceps", "equipment": "Cable machine with rope attachment", "description": "Press the rope straight down and finish by separating the ends slightly at the bottom.", "prescription": "4 sets x 12-15 reps", "load": "Light weight", "plan": {"mode": "sets_reps", "raw": "4 sets x 12-15 reps", "planned_sets": 4, "planned_reps_min": 12, "planned_reps_max": 15, "reps_defined": true}}, {"slug": "single-arm-extension", "name": "Single Arm Extension", "group": "Arms", "block": "Triceps", "equipment": "Cable machine or dumbbell", "description": "Work one arm at a time so you can lock the elbow in place and finish each rep cleanly.", "prescription": "3 sets x 12-15 reps", "load": "Light weight", "plan": {"mode": "sets_reps", "raw": "3 sets x 12-15 reps", "planned_sets": 3, "planned_reps_min": 12, "planned_reps_max": 15, "reps_defined": true}}]}, {"name": "Forearms", "items": [{"slug": "reverse-wrist-curls", "name": "Reverse Wrist Curls", "group": "Arms", "block": "Forearms", "equipment": "Barbell or dumbbells", "description": "Hold the wrists palms-down and lift through the back of the forearms for extensor work.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}]}, {"day": "Friday", "slug": "friday-shoulders-chest-abs", "focus": "Shoulders + Chest + Abs", "headline": "Shoulders lead the session, chest stays lighter, and abs close the week strong.", "notes": ["Do not shrug through the shoulder work; let the delts lift the load.", "Chest volume is lighter here, so save enough energy for sharp shoulder reps first."], "accent": "#D97A35", "blocks": [{"name": "Shoulders", "items": [{"slug": "shoulder-press-machine", "name": "Shoulder Press Machine", "group": "Shoulders", "block": "Shoulders", "equipment": "Shoulder press machine", "description": "Press the handles overhead in a strong vertical path while staying tall against the seat.", "prescription": "4 sets", "load": "15-30 kg", "plan": {"mode": "sets_reps", "raw": "4 sets", "planned_sets": 4, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "lateral-raise-machine", "name": "Lateral Raise Machine", "group": "Shoulders", "block": "Shoulders", "equipment": "Lateral raise machine", "description": "Lift the arms out to the sides until roughly shoulder height, then lower with control.", "prescription": "3 sets", "load": "Light", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "rear-delt-machine", "name": "Rear Delt Machine", "group": "Shoulders", "block": "Shoulders", "equipment": "Rear delt or reverse pec deck machine", "description": "Open the arms backward in line with the shoulders to train the rear delts and upper back.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}, {"name": "Chest (Light)", "items": [{"slug": "incline-machine-press", "name": "Incline Machine Press", "group": "Chest", "block": "Chest (Light)", "equipment": "Incline press machine", "description": "Drive the handles upward and forward from an incline position to emphasize the upper chest.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}, {"name": "Abs", "items": [{"slug": "ab-crunch-machine", "name": "Ab Crunch Machine", "group": "Core", "block": "Abs", "equipment": "Ab crunch machine", "description": "Curl the torso forward against resistance and focus on shortening the abs every rep.", "prescription": "3 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "cable-woodchopper", "name": "Cable Woodchopper", "group": "Core", "block": "Abs", "equipment": "Cable machine", "description": "Pull the handle diagonally across the body and rotate through the torso with a controlled finish.", "prescription": "3 sets per side", "load": "", "plan": {"mode": "sets_reps", "raw": "3 sets per side", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}]}, {"day": "Saturday", "slug": "saturday-legs", "focus": "Legs", "headline": "A straightforward lower-body day built around stable machine work and clean range of motion.", "notes": ["Use a controlled pace and let the muscles work through the whole rep.", "Do not rush calf work; use a full stretch and a full squeeze every time."], "accent": "#6C57C9", "blocks": [{"name": "Legs", "items": [{"slug": "leg-press", "name": "Leg Press", "group": "Legs", "block": "Legs", "equipment": "Leg press machine", "description": "Lower the sled until your knees and hips fold comfortably, then press through the mid-foot to stand it back up.", "prescription": "4 sets", "load": "60-120 kg", "plan": {"mode": "sets_reps", "raw": "4 sets", "planned_sets": 4, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "leg-curl", "name": "Leg Curl", "group": "Legs", "block": "Legs", "equipment": "Leg curl machine", "description": "Bend the knees to pull the pad toward you while keeping the hips stable on the machine.", "prescription": "3 sets", "load": "20-40 kg", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "leg-extension", "name": "Leg Extension", "group": "Legs", "block": "Legs", "equipment": "Leg extension machine", "description": "Extend the knees until the legs are nearly straight, then lower with control.", "prescription": "3 sets", "load": "20-40 kg", "plan": {"mode": "sets_reps", "raw": "3 sets", "planned_sets": 3, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "calf-raises", "name": "Calf Raises", "group": "Legs", "block": "Legs", "equipment": "Standing calf raise or body weight", "description": "Press through the balls of the feet to rise tall on the toes, then drop back into a full calf stretch.", "prescription": "4 sets", "load": "", "plan": {"mode": "sets_reps", "raw": "4 sets", "planned_sets": 4, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}]}, {"day": "Sunday", "slug": "sunday-recovery", "focus": "Recovery", "headline": "No gym today. Keep it light, recover, and prepare for another consistent week.", "notes": ["Walking and gentle stretching are enough.", "This day supports growth by keeping fatigue and stiffness down."], "accent": "#4C9AA0", "blocks": [{"name": "Recovery", "items": [{"slug": "walking", "name": "Walking", "group": "Recovery", "block": "Recovery", "equipment": "No equipment", "description": "Walk at a sustainable pace with relaxed shoulders and an easy arm swing to keep daily activity high.", "prescription": "Walking only", "load": "", "plan": {"mode": "activity", "raw": "Walking only", "planned_sets": null, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}, {"slug": "light-stretching", "name": "Light Stretching", "group": "Recovery", "block": "Recovery", "equipment": "No equipment", "description": "Move through gentle stretches for the chest, hips, back, and calves without forcing end range.", "prescription": "Light stretching", "load": "", "plan": {"mode": "activity", "raw": "Light stretching", "planned_sets": null, "planned_reps_min": null, "planned_reps_max": null, "reps_defined": false}}]}]}]}</script>
+  <script>window.WorkoutAuth.applyPageAuth();</script>
+  <script src="assets/scripts/site.js?v=1775299121"></script>
+  <script src="assets/scripts/tracker.js?v=1775214387"></script>
+</body>
+</html>
